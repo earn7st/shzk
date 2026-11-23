@@ -85,7 +85,7 @@ namespace shzk
 		m_currentFrameIndex = (m_currentFrameIndex + 1) % FRAMES_IN_FLIGHT;
 	}
 
-	// --- private functions ---
+// --- private functions ---
 	void RenderSystem::InitRHIFundamentals()
 	{
 		m_rhiSurface = RHI::Get()->CreateSurface(Engine::GetWindowSystem()->GetWindow());
@@ -109,8 +109,6 @@ namespace shzk
 		swapchainInfo.extent = m_rhiSurface->GetExetent();
 		m_rhiSwapchain = RHI::Get()->CreateSwapchain(swapchainInfo);
 
-		// swapchain 内部会把 extent 修正为 surface 的实际像素尺寸（如 macOS MoltenVK 的 drawable size）
-		// 创建后回读真实 extent，并按它创建 render targets，保证与 swapchain image 尺寸一致
 		RenderResourceManager::Get()->SetRenderExtent(m_rhiSwapchain->GetInfo().extent);
 		RenderResourceManager::Get()->InitRenderTargets();
 
